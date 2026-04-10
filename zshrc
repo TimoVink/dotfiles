@@ -99,9 +99,13 @@ if grep -iqE "(Microsoft|WSL)" /proc/version &> /dev/null; then
     export PATH="$PATH:$DOCKER_DIR"
   fi
 
-  VSCODE_DIR="/mnt/c/Program Files/Microsoft VS Code/bin"
-  if [ -d $VSCODE_DIR ]; then
-    export PATH="$PATH:$VSCODE_DIR"
+  LOCALAPPDATA=$(wslpath "$(cmd.exe /C "echo %LOCALAPPDATA%" 2>/dev/null | tr -d '\r')")
+  VSCODE_DIR1="/mnt/c/Program Files/Microsoft VS Code/bin"
+  VSCODE_DIR2="$LOCALAPPDATA/Programs/Microsoft VS Code/bin"
+  if [ -d $VSCODE_DIR1 ]; then
+    export PATH="$PATH:$VSCODE_DIR1"
+  elif [ -d $VSCODE_DIR2 ]; then
+    export PATH="$PATH:$VSCODE_DIR2"
   fi
 fi
 
