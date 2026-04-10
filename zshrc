@@ -15,6 +15,7 @@ POWERLEVEL9K_PROMPT_ADD_NEWLINE=true
 POWERLEVEL9K_DATE_FORMAT=%D{%Y-%m-%d}
 
 plugins=(
+  npm
   zsh-autosuggestions
   zsh-syntax-highlighting
   zsh-uv-env
@@ -84,10 +85,6 @@ if [ -x "$(command -v aws)" ]; then
   }
 fi
 
-# Add autocompletion for NPM
-if [ -x "$(command -v npm)" ]; then
-  source <(npm completion)
-fi
 
 # If on WSL, add Windows utils to our PATH
 if grep -iqE "(Microsoft|WSL)" /proc/version &> /dev/null; then
