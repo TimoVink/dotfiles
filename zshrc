@@ -164,6 +164,9 @@ if [ -d "$HOME/.cargo" ]; then
   export PATH="$HOME/.cargo/bin:$PATH"
 fi
 
+# Opt out of telemetry
+export DO_NOT_TRACK=1
+
 # Use system certificates in python and node based tools
 if [ -f /etc/ssl/certs/ca-certificates.crt ]; then
   export OPENSSL_CONF=/usr/lib/ssl/openssl.cnf
