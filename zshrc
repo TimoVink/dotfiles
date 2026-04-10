@@ -65,7 +65,23 @@ fi
 # Add autocompletion and aliases for the AWS CLI
 if [ -x "$(command -v aws)" ]; then
   complete -C "$(which aws_completer)" aws
-  function ec2 { aws ssm start-session --target $1 "${@:2}" }
+  function ec2 {
+	local attempt=1
+	local max_attempt=100
+	while (( attempt <= max_attempt )); do
+	  aws ssm start-session --target $1 "${@:2}"
+	  local status=$?
+	  if (( status == 254 )); then
+	    echo "Instance not ready (attempt $attempt/$max_attempt)"
+	    (( attempt++ ))
+	    sleep 10
+	  else
+	    return $status
+	  fi
+	done
+	echo "Giving up"
+	return 254
+  }
 fi
 
 # Add autocompletion for NPM
