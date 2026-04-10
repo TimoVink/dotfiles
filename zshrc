@@ -31,7 +31,8 @@ fi
 if [ -x "$(command -v kubectl)" ]; then
   source <(kubectl completion zsh 2>/dev/null)
   alias k=kubectl
-  function kw { watch -n1 -t -d kubectl $@ }
+  function kw { watch -n1 -t -d kubectl "$@" }
+  function kenv { kubectl config use-context eks-${1}-${2} }
 
   if [ -d "$HOME/.krew" ]; then
     export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
@@ -40,7 +41,7 @@ fi
 
 # Add aliases for minikube
 if [ -x "$(command -v minikube)" ]; then
-  function mk { minikube kubectl -- $@ }
+  function mk { minikube kubectl -- "$@" }
 fi
 
 # Add autocompletion and aliases for hashicorp tools
