@@ -100,14 +100,6 @@ if [ -x "$(command -v pygmentize)" ]; then
   function cless { pygmentize -f terminal256 -P style=monokai -g $* | less -R }
 fi
 
-# Set up pyenv
-if [ -d "$HOME/.pyenv" ]; then
-  export PATH="$HOME/.pyenv/bin:$PATH"
-  eval "$(pyenv init --path)"
-  eval "$(pyenv init -)"
-  eval "$(pyenv virtualenv-init -)"
-fi
-
 # Set up uv
 if [ -x "$(command -v uv)" ]; then
   eval "$(uv generate-shell-completion zsh)"
@@ -116,37 +108,10 @@ if [ -x "$(command -v uvx)" ]; then
   eval "$(uvx --generate-shell-completion zsh)"
 fi
 
-# Set up poetry
-if [ -x "$(command -v poetry)" ]; then
-  function pyprojinit {
-    POETRY_TMP_PATH=/tmp/poetry/$(basename "$PWD")
-  	rm -rf "$POETRY_TMP_PATH"
-  	mkdir -p "$POETRY_TMP_PATH"
-  	pushd "$POETRY_TMP_PATH"
-  	poetry new .
-  	find . -not -name 'pyproject.toml' -delete
-  	popd
-  	mv "$POETRY_TMP_PATH/pyproject.toml" .
-  	rm -rf "$POETRY_TMP_PATH"
-  }
-
-  function poetrynew {
-    pyprojinit
-    poetry add $@
-    cd .
-  }
-
-  function pip2poetry {
-  	if [ ! -f "requirements.txt" ]; then
-  	  echo "No requirements.txt in the current directory!"
-  	elif [ -f "pyproject.toml" ]; then
-  	  echo "There is already a pyproject.toml in the current directory!"
-  	else
-      pyprojinit
-      poetry add $(cat requirements.txt)
-      cd .
-  	fi
-  }
+# Set up poe
+if [ -x "$(command -v poe)" ] && [ ! -f ~/.oh-my-zsh/completions/_poe ]; then
+  mkdir -p ~/.oh-my-zsh/completions
+  poe _zsh_completion > ~/.oh-my-zsh/completions/_poe
 fi
 
 # Set up dagster
