@@ -130,6 +130,11 @@ if [ -d "$HOME/.cargo" ]; then
   export PATH="$HOME/.cargo/bin:$PATH"
 fi
 
+# Set up claude
+if [ -x "$(command -v claude)" ]; then
+  export CLAUDE_CODE_MAX_OUTPUT_TOKENS=128000
+fi
+
 # Opt out of telemetry
 export DO_NOT_TRACK=1
 
