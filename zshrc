@@ -85,7 +85,6 @@ if [ -x "$(command -v aws)" ]; then
   }
 fi
 
-
 # If on WSL, add Windows utils to our PATH
 if grep -iqE "(Microsoft|WSL)" /proc/version &> /dev/null; then
   export PATH="$PATH:/mnt/c/Windows/System32:/mnt/c/Windows"
@@ -132,7 +131,7 @@ if [ -x "$(command -v poe)" ] && [ ! -f ~/.oh-my-zsh/completions/_poe ]; then
 fi
 
 # Set up dagster
-if [ -x "$(command -v dagster)" ]; then
+if [ -d "$HOME/.dagster" ]; then
   export DAGSTER_HOME="$HOME/.dagster"
 fi
 
