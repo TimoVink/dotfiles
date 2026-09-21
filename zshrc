@@ -15,7 +15,9 @@ POWERLEVEL9K_PROMPT_ADD_NEWLINE=true
 POWERLEVEL9K_DATE_FORMAT=%D{%Y-%m-%d}
 
 plugins=(
+  git
   npm
+  uv
   zsh-autosuggestions
   zsh-syntax-highlighting
   zsh-uv-env
