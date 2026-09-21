@@ -152,6 +152,11 @@ if [ -x "$(command -v claude)" ]; then
   export CLAUDE_CODE_MAX_OUTPUT_TOKENS=128000
 fi
 
+# Set up beads
+if [ -x "$(command -v bd)" ]; then
+  export BEADS_DIR="$HOME/beads/.beads"
+fi
+
 # Opt out of telemetry
 export DO_NOT_TRACK=1
 
