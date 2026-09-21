@@ -119,14 +119,6 @@ if [ -x "$(command -v pygmentize)" ]; then
   function cless { pygmentize -f terminal256 -P style=monokai -g $* | less -R }
 fi
 
-# Set up uv
-if [ -x "$(command -v uv)" ]; then
-  eval "$(uv generate-shell-completion zsh)"
-fi
-if [ -x "$(command -v uvx)" ]; then
-  eval "$(uvx --generate-shell-completion zsh)"
-fi
-
 # Set up poe
 if [ -x "$(command -v poe)" ] && [ ! -f ~/.oh-my-zsh/completions/_poe ]; then
   mkdir -p ~/.oh-my-zsh/completions
