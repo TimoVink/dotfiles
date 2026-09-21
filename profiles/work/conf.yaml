@@ -1,3 +1,4 @@
 - link:
     ~/.gitconfig.profile: profiles/work/gitconfig
+    ~/.zshenv.profile: profiles/work/zshenv
     ~/.zshrc.profile: profiles/work/zshrc

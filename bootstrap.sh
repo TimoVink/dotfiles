@@ -35,6 +35,7 @@ stub_include() {
   fi
 }
 
+stub_source .zshenv zshenv
 stub_source .zshrc  zshrc
 stub_source .bashrc bashrc
 stub_include .gitconfig gitconfig
