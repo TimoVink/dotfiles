@@ -138,9 +138,11 @@ if [ -d "$HOME/.dagster" ]; then
 fi
 
 # Set up Go
-GO_DIR="/usr/local/go/bin"
-if [ -d $GO_DIR ]; then
-  export PATH="$GO_DIR:$PATH"
+if [ -d /usr/local/go/bin ]; then
+  export PATH="/usr/local/go/bin:$PATH"
+fi
+if [ -d "${GOPATH:-$HOME/go}/bin" ]; then
+  export PATH="$PATH:${GOPATH:-$HOME/go}/bin"
 fi
 
 # Set up rust
