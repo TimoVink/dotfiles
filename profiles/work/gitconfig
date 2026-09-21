@@ -1,0 +1,8 @@
+[user]
+	email = timo.vink@orbis.com
+[credential "https://dev.azure.com"]
+	useHttpPath = true
+	azreposCredentialType = oauth
+[credential "azrepos:org/OrbisInvest"]
+	username = timo.vink@orbis.com
+	azureAuthority = https://login.microsoftonline.com/06b9fca8-d58c-4411-ba00-815ad95fd3d2

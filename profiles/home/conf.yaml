@@ -1,0 +1,3 @@
+- link:
+    ~/.gitconfig.profile: profiles/home/gitconfig
+    ~/.zshrc.profile: profiles/home/zshrc

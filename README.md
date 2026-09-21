@@ -31,5 +31,5 @@ Finally we set up some convenient aliases and functions, such as:
 ```zsh
 git clone https://github.com/TimoVink/dotfiles ~/.dotfiles --recurse-submodules
 cd ~/.dotfiles
-./install
+./install [work|home]
 ```

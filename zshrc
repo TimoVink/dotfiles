@@ -179,5 +179,6 @@ alias please='sudo $(fc -ln -1)'
 export VISUAL=micro
 export EDITOR="$VISUAL"
 
-# Local overrides - if any
+# Profile and local overrides
+[ -f "$HOME/.zshrc.profile" ] && source "$HOME/.zshrc.profile"
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"

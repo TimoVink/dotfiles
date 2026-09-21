@@ -2,14 +2,31 @@
 
 set -e
 
-CONFIG="install.conf.yaml"
+BASE_CONFIG="install.conf.yaml"
 DOTBOT_DIR="dotbot"
 
 DOTBOT_BIN="bin/dotbot"
 BASEDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 cd "${BASEDIR}"
+
+usage() {
+  echo "usage: ./install <profile> [dotbot options]" >&2
+  echo "profiles: $(cd profiles && echo */ | tr -d '/')" >&2
+  exit 1
+}
+
+PROFILE="${1:-}"
+[ -n "${PROFILE}" ] || usage
+shift
+
+PROFILE_CONFIG="profiles/${PROFILE}/conf.yaml"
+if [ ! -f "${PROFILE_CONFIG}" ]; then
+  echo "unknown profile: ${PROFILE}" >&2
+  usage
+fi
+
 git -C "${DOTBOT_DIR}" submodule sync --quiet --recursive
 git submodule update --init --recursive "${DOTBOT_DIR}"
 
-"${BASEDIR}/${DOTBOT_DIR}/${DOTBOT_BIN}" -d "${BASEDIR}" -c "${CONFIG}" "${@}"
+"${BASEDIR}/${DOTBOT_DIR}/${DOTBOT_BIN}" -d "${BASEDIR}" "${@}" -c "${BASE_CONFIG}" "${PROFILE_CONFIG}"

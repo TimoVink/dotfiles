@@ -1,6 +1,18 @@
 [user]
-	email = timovink@gmail.com
 	name = Timo Vink
 [core]
 	filemode = false
 	autocrlf = input
+[credential]
+	helper =
+	helper = !/usr/bin/gh auth git-credential
+	helper = manager
+	credentialStore = cache
+	cacheOptions = --timeout 86400
+[url "https://github.com/"]
+	insteadOf = git@github.com:
+	insteadOf = ssh://git@github.com/
+[include]
+	path = ~/.gitconfig.profile
+[includeIf "gitdir:~/.dotfiles/"]
+	path = ~/.dotfiles/gitconfig.dotfiles

@@ -1,0 +1,5 @@
+[user]
+	email = timovink@gmail.com
+[credential "https://github.com"]
+	helper = 
+	helper = "!f() { [ \"$1\" = get ] || exit 0; echo username=TimoVink; echo password=$(gh auth token -u TimoVink); }; f"
