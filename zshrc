@@ -16,6 +16,7 @@ POWERLEVEL9K_DATE_FORMAT=%D{%Y-%m-%d}
 
 plugins=(
   git
+  kubectl
   npm
   uv
   zsh-autosuggestions
