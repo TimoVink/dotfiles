@@ -3,4 +3,4 @@
 	name = Timo Vink
 [core]
 	filemode = false
-	autocrlf = true
+	autocrlf = input
