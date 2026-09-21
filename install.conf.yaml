@@ -10,8 +10,4 @@
 
 - shell:
   - [bash pre-install.sh, Running pre installation script]
-
-- link:
-    ~/.bashrc: bashrc
-    ~/.gitconfig: gitconfig
-    ~/.zshrc: zshrc
+  - [bash bootstrap.sh, Pointing shell and git config at the tracked files]
