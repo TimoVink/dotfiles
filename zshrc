@@ -178,3 +178,6 @@ alias please='sudo $(fc -ln -1)'
 # Set default editor
 export VISUAL=micro
 export EDITOR="$VISUAL"
+
+# Local overrides - if any
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
