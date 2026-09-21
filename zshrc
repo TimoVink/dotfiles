@@ -33,8 +33,6 @@ fi
 
 # Add kubectl autocompletions and helpers
 if [ -x "$(command -v kubectl)" ]; then
-  source <(kubectl completion zsh 2>/dev/null)
-  alias k=kubectl
   function kw { watch -n1 -t -d kubectl "$@" }
   function kenv { kubectl config use-context eks-${1}-${2} }
 
