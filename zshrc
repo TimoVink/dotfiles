@@ -15,6 +15,7 @@ plugins=(
   git
   kubectl
   npm
+  rust
   uv
   zsh-autosuggestions
   zsh-syntax-highlighting
