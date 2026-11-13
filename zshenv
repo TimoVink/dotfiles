@@ -48,6 +48,11 @@ if [ -d "$HOME/.cargo" ]; then
   export PATH="$HOME/.cargo/bin:$PATH"
 fi
 
+# Set up opencode
+if [ -d "$HOME/.opencode/bin" ]; then
+  export PATH="$HOME/.opencode/bin:$PATH"
+fi
+
 # Set up dagster
 if [ -d "$HOME/.dagster" ]; then
   export DAGSTER_HOME="$HOME/.dagster"
