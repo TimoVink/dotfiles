@@ -53,6 +53,11 @@ if [ -d "$HOME/.opencode/bin" ]; then
   export PATH="$HOME/.opencode/bin:$PATH"
 fi
 
+# Set up snowflake cli
+if [ -d "$HOME/.local/share/snowflake-cli/bin" ]; then
+  export PATH="$HOME/.local/share/snowflake-cli/bin:$PATH"
+fi
+
 # Set up dagster
 if [ -d "$HOME/.dagster" ]; then
   export DAGSTER_HOME="$HOME/.dagster"
